@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hirdeshhh</title>
+
+<style>
+:root{
+  --bg:#07090d;
+  --bg2:#111722;
+  --panel:rgba(17,22,30,.82);
+  --card:rgba(255,255,255,.055);
+  --border:rgba(255,255,255,.10);
+  --text:#f5f5f5;
+  --muted:#aeb5bf;
+  --yellow:#e8c955;
+  --shadow:rgba(0,0,0,.48);
+}
+body.light{
+  --bg:#fbfaf7;
+  --bg2:#f3f0e8;
+  --panel:rgba(255,255,255,.88);
+  --card:rgba(255,255,255,.70);
+  --border:rgba(30,30,30,.10);
+  --text:#242424;
+  --muted:#666;
+  --yellow:#c7a31b;
+  --shadow:rgba(80,70,30,.14);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 8% 4%,rgba(232,201,85,.10),transparent 25%),
+    radial-gradient(circle at 92% 90%,rgba(255,255,255,.04),transparent 28%),
+    linear-gradient(135deg,var(--bg),var(--bg2));
+  transition:.3s;
+}
+
+.page{
+  width:min(1100px,94%);
+  margin:24px auto 50px;
+}
+
+.topbar{
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:14px;
+}
+
+.theme{
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  border-radius:14px;
+  padding:10px 14px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.hero{
+  display:grid;
+  grid-template-columns:340px minmax(0,1fr);
+  gap:38px;
+  align-items:center;
+  padding:36px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  background:var(--panel);
+  box-shadow:0 24px 65px var(--shadow);
+  backdrop-filter:blur(16px);
+}
+
+.profile{
+  width:310px;
+  height:310px;
+  object-fit:cover;
+  object-position:center 25%;
+  display:block;
+  border-radius:32px;
+  border:2px solid var(--border);
+  box-shadow:0 20px 52px var(--shadow);
+}
+
+.hero-text{
+  min-width:0;
+  padding-top:10px;
+}
+
+h1{
+  font-size:56px;
+  line-height:1;
+  margin-bottom:12px;
+}
+
+.bio{
+  font-size:19px;
+  color:var(--muted);
+  margin-bottom:22px;
+}
+
+.about{
+  font-size:17px;
+  line-height:1.75;
+  color:var(--muted);
+  max-width:720px;
+}
+
+.super-s{
+  font-weight:800;
+  color:var(--yellow);
+}
+
+.section{
+  margin-top:22px;
+  padding:24px;
+  border:1px solid var(--border);
+  border-radius:27px;
+  background:var(--panel);
+  box-shadow:0 17px 50px var(--shadow);
+}
+
+.section-title{
+  font-size:22px;
+  font-weight:700;
+  margin-bottom:17px;
+}
+
+.links{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+}
+
+.link{
+  min-height:63px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:var(--text);
+  text-decoration:none;
+  padding:0 15px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--card);
+  transition:.2s;
+  min-width:0;
+}
+
+.link:hover{
+  transform:translateY(-2px);
+  border-color:rgba(232,201,85,.38);
+}
+
+.icon{
+  width:38px;
+  height:38px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  color:var(--muted);
+  flex:none;
+}
+
+.icon svg{
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.65;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.link span{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-weight:600;
+}
+
+.thala-section{
+  background:
+    radial-gradient(circle at 12% 12%,rgba(255,180,210,.18),transparent 30%),
+    radial-gradient(circle at 90% 88%,rgba(255,205,225,.12),transparent 32%),
+    linear-gradient(135deg,rgba(65,34,48,.92),rgba(35,23,31,.94));
+  border-color:rgba(255,185,215,.17);
+}
+
+body.light .thala-section{
+  background:
+    radial-gradient(circle at 12% 12%,rgba(255,188,215,.60),transparent 32%),
+    radial-gradient(circle at 90% 88%,rgba(255,225,235,.72),transparent 34%),
+    linear-gradient(135deg,#ffe4ee,#ffd7e7);
+}
+
+.thala-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.gallery{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  align-items:start;
+  max-width:900px;
+  margin:6px auto 0;
+  padding:8px 8px 10px;
+}
+
+.photo-wrap{
+  position:relative;
+}
+
+.photo{
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  display:block;
+  border-radius:23px;
+  border:2px solid rgba(255,255,255,.16);
+  box-shadow:0 18px 45px rgba(0,0,0,.32);
+}
+
+.photo-wrap:nth-child(1){transform:rotate(-1.8deg);margin-top:4px}
+.photo-wrap:nth-child(2){transform:rotate(1.7deg);margin-top:34px}
+.photo-wrap:nth-child(3){transform:rotate(1.5deg);margin-top:12px}
+.photo-wrap:nth-child(4){transform:rotate(-1.7deg);margin-top:40px}
+
+.corner-emoji{
+  position:absolute;
+  z-index:2;
+  pointer-events:none;
+  user-select:none;
+  font-size:28px;
+}
+
+.c1{top:-18px;left:-14px}
+.c2{top:-12px;right:-13px}
+.c3{bottom:-16px;left:-14px}
+.c4{bottom:-14px;right:-12px}
+
+.common-line{
+  margin-top:18px;
+  padding:15px 16px;
+  text-align:center;
+  border:1px solid rgba(255,190,215,.18);
+  border-radius:16px;
+  background:rgba(255,185,215,.08);
+  color:var(--text);
+  font-size:16px;
+  line-height:1.5;
+  font-weight:600;
+}
+
+body.light .common-line{
+  background:rgba(255,255,255,.42);
+  border-color:rgba(214,120,155,.18);
+}
+
+.love{
+  text-align:center;
+  margin-top:22px;
+  font-size:25px;
+  font-weight:700;
+  color:var(--yellow);
+}
+
+.quotes{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+}
+
+.quote{
+  min-height:165px;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:19px;
+  background:rgba(255,255,255,.055);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.quote p{
+  font-size:16px;
+  line-height:1.65;
+}
+
+.quote cite{
+  font-size:12px;
+  color:var(--muted);
+  font-style:normal;
+  margin-top:14px;
+}
+
+.follow{
+  text-align:center;
+  font-size:25px;
+  font-weight:700;
+  padding:8px;
+}
+
+.bottom-heart{
+  text-align:center;
+  font-size:27px;
+  margin-top:8px;
+}
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:20px;
+}
+
+@media (max-width:900px){
+  .hero{
+    grid-template-columns:280px minmax(0,1fr);
+    gap:26px;
+    padding:28px;
+  }
+  .profile{width:250px;height:250px}
+  h1{font-size:48px}
+}
+
+@media (max-width:700px){
+  .page{
+    width:min(94%,620px);
+    margin-top:16px;
+  }
+
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:24px 18px;
+    gap:20px;
+  }
+
+  .profile{
+    width:240px;
+    height:240px;
+    margin:0 auto;
+  }
+
+  .hero-text{
+    padding-top:0;
+  }
+
+  h1{font-size:44px}
+  .bio{font-size:17px}
+  .about{font-size:16px;line-height:1.72}
+
+  .links{
+    grid-template-columns:1fr;
+  }
+
+  .gallery{
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+
+  .photo-wrap:nth-child(1){margin-top:0}
+  .photo-wrap:nth-child(2){margin-top:25px}
+  .photo-wrap:nth-child(3){margin-top:10px}
+  .photo-wrap:nth-child(4){margin-top:30px}
+
+  .corner-emoji{font-size:24px}
+  .c1{top:-13px;left:-10px}
+  .c2{top:-10px;right:-10px}
+  .c3{bottom:-12px;left:-10px}
+  .c4{bottom:-10px;right:-9px}
+
+  .quotes{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width:420px){
+  .profile{width:215px;height:215px}
+  h1{font-size:38px}
+  .section{padding:19px}
+  .photo{border-radius:18px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <div class="topbar">
+    <button class="theme" onclick="toggleTheme()">☾ / ☀ Theme</button>
+  </div>
+
+  <section class="hero">
+    <img class="profile" src="profile.jpg" alt="Hirdeshhh">
+
+    <div class="hero-text">
+      <h1>Hirdeshhh</h1>
+      <div class="bio">I have no enemies 🍃</div>
+
+      <p class="about">
+        Mein hun Hirdeshhhh thoda techie aur thoda Super-Man <span class="super-s">⚡︎</span><br>
+        Mahiii ♡ #7 😋💛<br>
+        Games ki baat karo toh tumhare bhai ne saari khel rakhi hain aur baaki kaha jaaye toh,
+        life chal rahi hai ~ thodi idhar, thodi udhar… par kisi na kisi din line pe le hi aayenge
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Hirdeshhh is here 🤍</div>
+
+    <div class="links">
+
+      <a class="link" href="https://onlyfans.com/hirdesh_pvtt" target="_blank" rel="noopener noreferrer">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.1"/><path d="M15.2 5.8l2.5-2.3"/></svg></div>
+        <span>OnlyFans</span>
+      </a>
+
+      <a class="link" href="https://discord.com/users/1531201223221448725" target="_blank" rel="noopener noreferrer">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M7 7.2A15 15 0 0 1 9.5 6l.7 1.1a11 11 0 0 1 3.6 0l.7-1.1A15 15 0 0 1 17 7.2"/><path d="M7 7.2C5.3 9.7 4.7 13 5.1 16.5A14 14 0 0 0 9.4 18l1-1.5"/><path d="M17 7.2c1.7 2.5 2.3 5.8 1.9 9.3A14 14 0 0 1 14.6 18l-1-1.5"/><circle cx="9.5" cy="12.5" r=".9" fill="currentColor" stroke="none"/><circle cx="14.5" cy="12.5" r=".9" fill="currentColor" stroke="none"/></svg></div>
+        <span>Discord</span>
+      </a>
+
+      <a class="link" href="https://steamcommunity.com/id/tf.h1rd3sh" target="_blank" rel="noopener noreferrer">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="16.2" cy="7.8" r="2.6"/><circle cx="8.2" cy="16" r="2.5"/><path d="M10.2 14.8l4.1-5"/><path d="M5 13.7a9 9 0 1 0 8-10.4"/></svg></div>
+        <span>Steam</span>
+      </a>
+
+      <a class="link" href="https://open.spotify.com/user/31lv5davcvaoszzl2aq7xcyfojgm?si=a4f2d7fd59724335" target="_blank" rel="noopener noreferrer">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M7.8 9.1c2.9-.7 6.1-.5 8.6.7"/><path d="M8.2 12c2.4-.5 5.2-.3 7.3.6"/><path d="M8.9 14.7c1.9-.4 3.9-.2 5.4.4"/></svg></div>
+        <span>Spotify</span>
+      </a>
+
+      <a class="link" href="https://t.me/ithorfinnn" target="_blank" rel="noopener noreferrer">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M20.4 4.1 4 10.3c-.7.3-.7.8-.1 1l4.2 1.3 1.5 5c.2.6.1.8.7.8l2.1-2.1 4.6 3.3c.5.3.9.1 1-.5l2.8-14.1c.1-.7-.3-1-1-.9Z"/><path d="m8.1 12.6 8.6-5.3"/></svg></div>
+        <span>Telegram</span>
+      </a>
+
+      <a class="link" href="https://youtube.com/@hirdeshhubhaiii?si=VZ6ALjXaPtTOhJJP" target="_blank" rel="noopener noreferrer">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="6.2" width="17" height="11.6" rx="3"/><path d="m10 9.4 5 2.6-5 2.6Z" fill="currentColor" stroke="none"/></svg></div>
+        <span>YouTube</span>
+      </a>
+
+      <a class="link" href="https://www.instagram.com/hirdesh_pvtt?igsh=aXJkN3NoMm14cmxw" target="_blank" rel="noopener noreferrer">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg></div>
+        <span>Instagram</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="section thala-section">
+    <div class="thala-head">
+      <div class="section-title">Thala 🎀❤️‍🩹</div>
+    </div>
+
+    <div class="gallery">
+
+      <div class="photo-wrap">
+        <img class="photo" src="dhoni1.jpg" alt="Dhoni photo 1">
+        <div class="corner-emoji c1">💛</div>
+      </div>
+
+      <div class="photo-wrap">
+        <img class="photo" src="dhoni2.jpg" alt="Dhoni photo 2">
+        <div class="corner-emoji c2">🎀</div>
+      </div>
+
+      <div class="photo-wrap">
+        <img class="photo" src="dhoni3.jpg" alt="Dhoni photo 3">
+        <div class="corner-emoji c3">💗</div>
+      </div>
+
+      <div class="photo-wrap">
+        <img class="photo" src="dhoni4.jpg" alt="Dhoni photo 4">
+        <div class="corner-emoji c4">💛</div>
+      </div>
+
+    </div>
+
+    <div class="love">Love you 7 🎀💛</div>
+
+    <div class="common-line">Thala and I have one beautiful thing in common 🎀🩷</div>
+  </section>
+
+  <section class="section thala-section">
+    <div class="section-title">Our Thala 💛</div>
+
+    <div class="quotes">
+
+      <div class="quote">
+        <p>“The process is more important than the result.”</p>
+        <cite>— MS Dhoni</cite>
+      </div>
+
+      <div class="quote">
+        <p>“If you don't really have a dream, you can't really push yourself.”</p>
+        <cite>— MS Dhoni</cite>
+      </div>
+
+      <div class="quote">
+        <p>“Till the full stop doesn't come, the sentence is not complete.”</p>
+        <cite>— MS Dhoni</cite>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="follow">Follow for more ❤️‍🩹</div>
+  </section>
+
+  <footer>Hirdeshhh🌻</footer>
+
+</div>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  localStorage.setItem(
+    "theme",
+    document.body.classList.contains("light") ? "light" : "dark"
+  );
+}
+
+if(localStorage.getItem("theme")==="light"){
+  document.body.classList.add("light");
+}
+</script>
+
+</body>
+</html>
